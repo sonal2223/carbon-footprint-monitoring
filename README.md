@@ -1,0 +1,2 @@
+# Web_Platform_for_Carbon_Footprint_Monitoring_and_Sustainability_Analytics
+CarbonTrack is an environmental management platform designed to track, calculate, and manage carbon emissions from various business activities. It provides features like dashboards, emission factors, limits, categories, activity types, articles, notifications, and user management to support effective sustainability tracking.
