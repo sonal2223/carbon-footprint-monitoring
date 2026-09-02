@@ -1,0 +1,2 @@
+package com.carbontrack.entity;
+public enum AlertType { HIGH_EMISSION, MONTHLY_LIMIT_EXCEEDED, GOAL_AT_RISK, GOAL_ACHIEVED, SYSTEM_NOTIFICATION }
