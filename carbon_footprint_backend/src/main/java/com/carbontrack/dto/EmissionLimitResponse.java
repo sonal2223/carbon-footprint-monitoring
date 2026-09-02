@@ -1,0 +1,3 @@
+package com.carbontrack.dto;
+import com.carbontrack.entity.EmissionLimit;
+public record EmissionLimitResponse(Long id,Long categoryId,String categoryName,Long activityTypeId,String activityName,java.math.BigDecimal monthlyLimit,boolean active){public static EmissionLimitResponse from(EmissionLimit e){return new EmissionLimitResponse(e.getId(),e.getCategory()==null?null:e.getCategory().getCategoryId(),e.getCategory()==null?null:e.getCategory().getCategoryName(),e.getActivityType()==null?null:e.getActivityType().getActivityTypeId(),e.getActivityType()==null?null:e.getActivityType().getActivityName(),e.getMonthlyLimit(),e.isActive());}}
