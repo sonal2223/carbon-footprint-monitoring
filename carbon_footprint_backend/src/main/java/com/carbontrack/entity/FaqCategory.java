@@ -1,0 +1,2 @@
+package com.carbontrack.entity;
+public enum FaqCategory { REGISTRATION, LOGIN, APPLICATION, ACTIVITY, CATEGORY, EMISSION, DASHBOARD, GOALS, ARTICLES, GENERAL }
