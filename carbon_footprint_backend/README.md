@@ -13,7 +13,7 @@ the endpoint paths, field names and JSON shapes match
 - PostgreSQL
 - JWT (jjwt) + BCrypt
 - Layered architecture: Controller → Service → Repository → Entity, with a
-  separate DTO layer and a global exception handler
+  separate DTO layer and a global exception handler.
 
 ## Project layout
 
