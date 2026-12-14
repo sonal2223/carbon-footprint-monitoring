@@ -5,6 +5,7 @@ import com.carbontrack.entity.User;
 import com.carbontrack.exception.UnauthorizedException;
 import com.carbontrack.repository.UserRepository;
 import com.carbontrack.service.ActivityLogService;
+
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,10 +18,13 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/user/activities")
 public class ActivityLogController {
+
     private final ActivityLogService service;
     private final UserRepository userRepository;
 
-    public ActivityLogController(ActivityLogService service, UserRepository userRepository) {
+    public ActivityLogController(
+            ActivityLogService service,
+            UserRepository userRepository) {
         this.service = service;
         this.userRepository = userRepository;
     }
@@ -31,7 +35,9 @@ public class ActivityLogController {
             @RequestParam(required = false) LocalDate from,
             @RequestParam(required = false) LocalDate to,
             Authentication auth) {
-        return ResponseEntity.ok(service.getMine(currentUserId(auth), categoryId, from, to));
+
+        return ResponseEntity.ok(
+                service.getMine(currentUserId(auth), categoryId, from, to));
     }
 
     @GetMapping("/summary")
@@ -41,8 +47,11 @@ public class ActivityLogController {
 
     @PostMapping
     public ResponseEntity<ActivityLogResponse> create(
-            @Valid @RequestBody ActivityLogRequest req, Authentication auth) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(currentUserId(auth), req));
+            @Valid @RequestBody ActivityLogRequest req,
+            Authentication auth) {
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(service.create(currentUserId(auth), req));
     }
 
     @PutMapping("/{id}")
@@ -50,20 +59,26 @@ public class ActivityLogController {
             @PathVariable Long id,
             @Valid @RequestBody ActivityLogUpdateRequest req,
             Authentication auth) {
-        return ResponseEntity.ok(service.update(currentUserId(auth), id, req));
+
+        return ResponseEntity.ok(
+                service.update(currentUserId(auth), id, req));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id, Authentication auth) {
+    public ResponseEntity<Void> delete(
+            @PathVariable Long id,
+            Authentication auth) {
+
         service.delete(currentUserId(auth), id);
+
         return ResponseEntity.noContent().build();
     }
 
     private Long currentUserId(Authentication auth) {
         User user = userRepository.findByEmail(auth.getName())
-                .orElseThrow(() -> new UnauthorizedException("Authenticated user not found."));
+                .orElseThrow(() ->
+                        new UnauthorizedException("Authenticated user not found."));
+
         return user.getId();
     }
 }
-
-
